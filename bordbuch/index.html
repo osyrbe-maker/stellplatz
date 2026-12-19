@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bordbuch</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#3d3f43">
+<meta name="apple-mobile-web-app-title" content="Bordbuch">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" sizes="192x192" href="icon-192.png"><link rel="icon" sizes="512x512" href="icon-512.png">
+<script>
+/* #Kennung öffnet das Bordbuch sofort, #neu-Kennung zeigt zuerst die Anleitung und stellt die Adresse für das Symbol um */
+var m=/^#(neu-)?([A-Za-z0-9]{20,24})$/.exec(location.hash),ziel=m&&'https://claude.ai/artifact/'+m[2];
+if(m&&!m[1])location.replace(ziel);else if(m)history.replaceState(null,'','#'+m[2]);
+</script>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;background:light-dark(#fff,#1b1c1f);color:light-dark(#232427,#eff0f2);font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 48px}
+img{display:block;width:96px;height:96px;border-radius:22px}h1{font-size:28px;line-height:1.2;margin:18px 0 6px}h2{font-size:20px;margin:26px 0 8px}
+ol{padding-left:24px;margin:0}li{margin-bottom:8px}
+a{display:block;text-align:center;background:#c4161c;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:13px;margin-top:28px}
+[hidden]{display:none}
+</style></head><body><main>
+<img src="icon-192.png" alt="">
+<div id="anleitung" hidden><h1>Symbol fürs Bordbuch</h1><p>Leg diese Seite auf deinen Home-Bildschirm. Das Symbol öffnet danach direkt das Bordbuch.</p>
+<h2>iPhone mit Safari</h2><ol><li>Tippe auf „Teilen“, das Quadrat mit dem Pfeil nach oben.</li><li>Tippe auf „Zum Home-Bildschirm“.</li><li>Siehst du den Schalter „Als Web-App öffnen“, schalte ihn aus.</li><li>Tippe auf „Hinzufügen“.</li></ol>
+<h2>Android mit Chrome</h2><ol><li>Tippe oben rechts auf die drei Punkte.</li><li>Tippe auf „Zum Startbildschirm hinzufügen“.</li></ol>
+<a id="auf">Bordbuch öffnen</a></div>
+<div id="leer" hidden><h1>Bordbuch</h1><p>Hier fehlt der Teil der Adresse, der zum Bordbuch führt. Öffne den vollständigen Link noch einmal.</p></div>
+</main><script>
+if(!m)document.getElementById('leer').hidden=false;else if(m[1]){document.getElementById('anleitung').hidden=false;document.getElementById('auf').href=ziel}
+</script></body></html>
