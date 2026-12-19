@@ -95,6 +95,11 @@ $('kompass').onclick=async()=>{
  $('karte').scrollIntoView({block:'center'});
 };
 
+/* Zurück: Die App, die hierher verlinkt, gibt ihre Kennung hinter # mit. Nur claude.ai ist als Ziel möglich */
+{let k=location.hash.slice(1);const ok=x=>/^[A-Za-z0-9]{20,24}$/.test(x||'');
+ try{if(ok(k))localStorage.setItem('stellplatz-zurueck',k);else k=localStorage.getItem('stellplatz-zurueck')}catch{}
+ if(ok(k)){$('zurueck').href=`https://claude.ai/artifact/${k}#stellplatz`;$('leiste').hidden=false;document.body.classList.add('mit-leiste')}}
+
 /* Bedienung */
 {let G;ORTE.forEach((o,i)=>{if(G?.label!==o.land){G=el('optgroup');G.label=o.land;$('ort').append(G)}G.append(new Option(o.n,i))})}
 for(let h=5;h<23;h++)for(const x of['von-zeit','bis-zeit'])$(x).append(new Option(h+':00',h*60));

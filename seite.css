@@ -6,6 +6,9 @@ main,h1{max-width:620px;margin:auto}main{padding:16px 16px calc(40px + env(safe-
 h1{font-size:24px;line-height:1.2}h2{font-size:20px;line-height:1.2;margin:26px 0 10px}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:12px;min-height:48px;font-weight:600}
 :focus-visible{outline:3px solid #ef5a55;outline-offset:2px}
+#leiste{position:fixed;inset:auto 0 0;background:var(--anthrazit);padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #5b5d62}
+#zurueck{display:flex;align-items:center;justify-content:center;gap:6px;max-width:588px;min-height:48px;margin:auto;background:#fff;color:#232427;border-radius:12px;font-weight:600;text-decoration:none}#zurueck svg{width:24px;height:24px;fill:var(--rot)}
+.mit-leiste main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}html:has(.mit-leiste){scroll-padding-bottom:80px}
 #ziel{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ziel button{background:var(--feld);padding:8px;line-height:1.2}#ziel [aria-pressed=true]{background:var(--anthrazit);color:#fff;box-shadow:inset 0 -4px #ef3b36}
 #rat{background:var(--silber);margin:14px -16px;padding:16px}#rat h2{font-size:26px;margin:0}#rat p{margin:6px 0 0}
 #kompass{width:100%;background:var(--rot);color:#fff;min-height:54px}
